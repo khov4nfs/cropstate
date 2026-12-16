@@ -5,3 +5,6 @@ CROPSTATE_DATASET/
 CROPSTATE_KNOWLEDGE_BASE/
 CROPSTATE_RESULTS/
 .tools/
+
+# graft's local graph cache — regenerable, not committed (run `graft build`).
+/graft/

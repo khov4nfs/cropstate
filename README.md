@@ -153,8 +153,16 @@ PYTHONPATH=src python scripts/train_vision.py \
 
 ## Demo
 
+Linux:
+
 ```bash
 ./scripts/demo.sh
 ```
 
-Linux only. Installs Python 3.11, `.venv`, dependencies and `cloudflared` when missing, then serves the demo behind a free Cloudflare quick tunnel (`--local` skips the tunnel). The checkpoint, calibration file and knowledge-base corpus are not in Git; the script lists any that are missing.
+Windows (PowerShell):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\demo.ps1
+```
+
+Both install Python 3.11, `.venv`, dependencies and `cloudflared` when missing, then serve the demo behind a free Cloudflare quick tunnel (`--local` / `-Local` skips the tunnel). The checkpoint, calibration file and knowledge-base corpus are not in Git; the script lists any that are missing.

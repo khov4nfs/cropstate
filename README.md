@@ -165,4 +165,4 @@ Windows (PowerShell):
 powershell -ExecutionPolicy Bypass -File scripts\demo.ps1
 ```
 
-Both install Python 3.11, `.venv`, dependencies and `cloudflared` when missing, then serve the demo behind a free Cloudflare quick tunnel (`--local` / `-Local` skips the tunnel). The checkpoint, calibration file and knowledge-base corpus are not in Git; the script lists any that are missing.
+Both install Python 3.11, `.venv`, dependencies and `cloudflared` when missing, then serve the demo behind a free Cloudflare quick tunnel (`--local` / `-Local` skips the tunnel). The checkpoint, calibration file and knowledge-base corpus needed by the demo are included; the training dataset is not. See `CROPSTATE_KNOWLEDGE_BASE/chunks/NOTICE.md` for the corpus licence.

@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "cropstate-demo",
+      "runtimeExecutable": ".venv/bin/python",
+      "runtimeArgs": ["-u", "notebooks/demo_gradio_cell.py"],
+      "port": 7860
+    }
+  ]
+}

@@ -165,4 +165,6 @@ Windows (PowerShell):
 powershell -ExecutionPolicy Bypass -File scripts\demo.ps1
 ```
 
+The Windows launcher checks that `torch` and `torchvision` load and reinstalls both once if the check fails. If you still see `DLL load failed while importing _C`, install or repair the [Microsoft Visual C++ v14 Redistributable (x64)](https://aka.ms/vc14/vc_redist.x64.exe), then run the launcher again. Use 64-bit Python.
+
 Both install Python 3.11, `.venv`, dependencies and `cloudflared` when missing, then serve the demo behind a free Cloudflare quick tunnel (`--local` / `-Local` skips the tunnel). The checkpoint, calibration file and knowledge-base corpus needed by the demo are included; the training dataset is not. See `CROPSTATE_KNOWLEDGE_BASE/chunks/NOTICE.md` for the corpus licence.

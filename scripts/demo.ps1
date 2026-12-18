@@ -47,6 +47,19 @@ $Torch = if ($env:TORCH_BACKEND) { $env:TORCH_BACKEND } else { 'cpu' }
 uv pip install --python $Python --torch-backend=$Torch -r requirements.txt 'gradio>=6,<7'
 if ($LASTEXITCODE) { Die 'cài dependency thất bại.' }
 
+# uv có thể giữ wheel đã cài dù Python không nạp được DLL của wheel đó.
+& $Python -c 'import torch, torchvision'
+if ($LASTEXITCODE) {
+    Write-Host 'Không nạp được PyTorch. Đang cài lại torch và torchvision...'
+    uv pip install --python $Python --torch-backend=$Torch --reinstall-package torch --reinstall-package torchvision -r requirements.txt 'gradio>=6,<7'
+    if ($LASTEXITCODE) { Die 'cài lại torch và torchvision thất bại.' }
+
+    & $Python -c 'import torch, torchvision'
+    if ($LASTEXITCODE) {
+        Die 'vẫn không nạp được PyTorch. Nếu traceback báo lỗi DLL, hãy cài hoặc Repair Microsoft Visual C++ v14 Redistributable x64 (https://aka.ms/vc14/vc_redist.x64.exe), rồi chạy lại. Python cần là bản 64-bit.'
+    }
+}
+
 if (-not $Local -and -not (Get-Command cloudflared -ErrorAction SilentlyContinue)) {
     New-Item -ItemType Directory -Force $Tools | Out-Null
     # Windows ARM64 chạy bản amd64 qua giả lập.
